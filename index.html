@@ -194,7 +194,6 @@ blockquote { margin:12px 0; padding-left:10px; border-left:2px solid var(--amber
 </aside>
 <main id="main" tabindex="-1"></main>
 </div>
-<footer>윤동주·김소월·한용운·이장희의 시를 읽는 감성컴퓨팅 과제. 본문 출처와 발표 기준은 각 작품 및 README에 표시했습니다. 해석은 AI 도움으로 작성한 검토용 초안입니다.</footer>
 <script id="dataset" type="application/json">{
   "poems": [
     {
@@ -1073,7 +1072,7 @@ function analysisSections(p,result,custom=false) {
     '<section class="card"><h2>행별 감정 흐름</h2><p class="section-description">막대를 가리키거나 아래 표를 펼쳐 감지된 시어를 확인하세요.</p>'+flowChart(result)+legend()+lineTable(result)+'</section></div>'+
     '<section class="card interpretation-panel"><h2>작품 해석</h2>'+
     '<p class="theme">'+esc(p.theme)+'</p><p class="interpretation">'+esc(p.interp)+'</p>'+(p.key?'<blockquote>'+esc(p.key)+'</blockquote>':"")+
-    '<p class="small">'+esc(p.speaker||"")+'<br>'+esc(p.devices||"")+'</p><p class="small">'+(custom?'입력한 시의 해석을 직접 작성해 보세요.':'해석은 AI 도움으로 작성한 초안이며, 제출자가 직접 검토하고 수정해야 합니다.')+'</p></section>'+
+    '<p class="small">'+esc(p.speaker||"")+'<br>'+esc(p.devices||"")+'</p>'+(custom?'<p class="small">입력한 시의 해석을 직접 작성해 보세요.</p>':'')+'</section>'+
     (custom?'':diagram(p,result))+recommendations(result)+(custom?'':comparisonSections());
 }
 function renderRead() {
@@ -1103,7 +1102,7 @@ function renderCustom() {
 function renderMethod() {
   main.innerHTML='<div class="intro"><div><p class="eyebrow">계산과 해석 사이</p><h1>분석 방법</h1></div></div><section class="card"><h2>8개 감정과 시어 사전</h2><p class="section-description">각 범주에 16개 이상의 시어·어간과 원문 표기 별칭을 독자적으로 작성했습니다. 표현이 길게 겹치면 긴 표현을 먼저 세고, 같은 글자 위치를 중복 집계하지 않습니다.</p>'+EMOTIONS.map(e=>'<div class="definition"><h3 style="color:'+e.color+'">'+e.name+'</h3><p>'+e.def+'</p><div class="term-list">'+LEX[e.k].map(esc).join(" · ")+'</div></div>').join("")+'</section>'+
     '<section class="card"><h2>계산 규칙</h2><p>행별로 감지된 시어를 범주별로 합산합니다. 범주별 감지 수를 전체 감지 수로 나누어 비율을 구합니다. 표시 비율은 0.1% 단위로 나머지를 배분해 합계를 100%로 맞춥니다.</p><p>지배 정서는 비율이 가장 높은 범주이며 동점이면 함께 표시합니다. 감지 시어가 없으면 비율은 모두 0이고 감지 없음으로 안내합니다. 추천은 8개 비율 벡터의 코사인 유사도 순으로 3편을 보여 줍니다.</p><p>감성 지도는 15개 감정 벡터를 평균 중심화한 뒤 공분산 행렬의 고유분해로 상위 두 주성분에 투영합니다. 각 축의 설명력과 감정별 적재값을 함께 공개합니다.</p><p>같은 정규식과 감지 위치를 본문 강조, 행별 표, 차트에 공유합니다. 해석문과 주제는 별도로 작성한 읽기 초안입니다.</p></section>'+
-    '<section class="card"><h2>검증과 한계</h2>'+DATA.validation.map(v=>'<div class="definition"><h3>'+esc(v.title)+'</h3><p><strong>계산 관찰</strong> '+esc(v.observation)+'</p><p><strong>다른 읽기</strong> '+esc(v.reading)+'</p><p><strong>원인과 개선</strong> '+esc(v.improvement)+'</p></div>').join("")+'<p class="small">AI 도움으로 작성한 검토용 분석입니다. 학습자가 원문과 결과를 직접 대조한 뒤 해석과 검증 내용을 수정해야 합니다.</p></section>';
+    '<section class="card"><h2>검증과 한계</h2>'+DATA.validation.map(v=>'<div class="definition"><h3>'+esc(v.title)+'</h3><p><strong>계산 관찰</strong> '+esc(v.observation)+'</p><p><strong>다른 읽기</strong> '+esc(v.reading)+'</p><p><strong>원인과 개선</strong> '+esc(v.improvement)+'</p></div>').join("")+'</section>';
 }
 function render() {
   renderList();
